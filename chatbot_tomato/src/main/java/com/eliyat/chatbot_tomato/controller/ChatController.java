@@ -1,10 +1,7 @@
 package com.eliyat.chatbot_tomato.controller;
 
 import com.eliyat.chatbot_tomato.service.ChatService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
@@ -19,6 +16,11 @@ public class ChatController {
     @PostMapping("/chat")
     public String chat(@RequestBody String message){
         return chatService.chat(message);
+    }
+
+    @DeleteMapping
+    public void clearChat(){
+        chatService.clearHistory();
     }
 
 }

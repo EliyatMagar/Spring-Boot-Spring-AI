@@ -1,13 +1,13 @@
 package com.eliyat.chatbot_tomato.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Service
 public class ChatService {
@@ -37,17 +37,21 @@ public class ChatService {
     public String chat(String message){
 
         //User role
-        history.add(new UserMessage(message));
+        this.history.add(new UserMessage(message));
 
-        String response = chatClient.prompt()
+        String response = this.chatClient.prompt()
                 .system(SYSTEM_PROMPT)
-                .messages(history)
+                .messages(this.history)
                 .call()
                 .content();
 
         // Assistant Role
-        history.add(new AssistantMessage(response));
+        this.history.add(new AssistantMessage(response));
 
         return response;
+    }
+
+    public void clearHistory(){
+        history.clear();
     }
 }
