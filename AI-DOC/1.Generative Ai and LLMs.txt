@@ -1,0 +1,56 @@
+Artificial intelligence(ai) is a field of computer science that focuses on creating systems capable of performing tasks that normally require human intelligence
+
+
+1. Understanding Generative AI and LLMs
+
+Generative AI refers to models that products new content (text , images, code , audio) rather than just classifying or predicting labels. Large Language Models (LLMs) are a subset focused on text, built on the Transformer architecture (Vaswani et al., 2017) which uses self-attention to weigh relationships between all tokens in a sequence. 
+
+Generative AI is a type of artificial intelligence that can generate new content based on patterns learned from training data.
+
+LLMs(Large Language Models) = a generative ai that works with text . It's like an extremelu well-read autocomplete
+
+example:
+You type - "Write a birthday message for my mom."
+The LLM predicts word by word what a good birthday message looks like, based on everything it read during training.
+Output: "Happy birthday, Mom! Thank you for everything...."
+
+How it learns 
+
+1. Pretraining --- It reads billions of pages (books, websites, code ) and practices "guess the next word>" Like doing millions of fill-in-the-blank exercises
+
+2. Fine-tuning --- Humans teach it to follow instructions and be helpful/safe. Like a new employee getting on the job training. 
+
+3. Alignment -- It learns what's appropriate to say. Like learning office etequette.
+
+Key Limitation: It doesn't "know" facts like a database. It predicts what sounds right. That's why it can completely say wrong things (hallucination).
+
+Example: Ask "Who won the 2023 Nobel Prize in Chemistry?" It might give a plausible but wrong name.
+
+
+How does an LLM work?
+-> Let's understand using a simple example.
+You send this question:
+- What is spring Boot?
+    -> The model processes the input and generates a response.
+    Conceptually:
+        process 1: User input( What is spring boot?)
+        process 2: Tokenization(Converts text into tokens.)
+        process 3: Transformer Model("Process relationships and context using attention mechanisms")
+        process 4: Next-token Prediction ("Predicts what token should come next")
+        process 5: Generate Response(" Spring Boot is a java fraework....")
+
+2. Tokens - How the AI "reads"
+The AI doesn't see words; it sees tokens (word pieces).
+
+Example: "unbelievable" migt be split into un + believ + able = 3 tokens 
+
+-> Rule of thumb : 1 token = 3/4 of a word. "Hello world" = 2 tokens 
+
+-> Why it matters: You pay per token, and speed depends on tokens. 
+
+A token is a small unit of text processed by a language model.
+A token may represent:
+-> A complete word.
+-> Part of a word.
+-> A puntuation mark.
+-> A space or other text unit, depending on the tokenizer.

@@ -1,0 +1,12 @@
+Retrieval Advisor
+
+Imagine your application stores Java study notes in a vector database.
+A student asks:
+-> Explain Java inheritance.
+
+A Retrieval Advisor can:
+-Convert the question into an embedding.
+-Search the vector database.
+-Retrieval relevant Java notes.
+-Add those notes to the model request.
+-Allow the LLM to generate an answer using that context. 

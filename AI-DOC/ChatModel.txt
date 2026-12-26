@@ -1,0 +1,44 @@
+ChatModel
+
+What is ChatModel?
+-> ChatModel is a core abstraction that represents an AI chat model.
+It provides a common programming interface for interacting with different AI provides.
+
+For example:
+- OpenAI chat models.
+- Google Gemini chat models.
+- Ollama chat models
+
+Instead of writing provider-specific HTTP requests yourself, you can work with the ChatModel abstraction.
+
+
+ChatClient vs ChatModel
+-> This is an important distinction.
+
+
+Your Spring Boot service
+    - ChatClient (High-level fluent interface)
+        - ChatModel (Model interaction abstraction)
+            - AI Provider(OpenAI/Gemini/Ollama)
+
+Example:Using ChatModel directly
+@Service
+public class DirectChatService {
+
+    private final ChatModel chatModel;
+
+    public DirectChatService(ChatModel chatModel) {
+        this.chatModel = chatModel;
+    }
+
+    public String generate(String question) {
+
+        Prompt prompt = new Prompt(question);
+
+        ChatResponse response = chatModel.call(prompt);
+
+        return response.getResult()
+                .getOutput()
+                .getText();
+    }
+}

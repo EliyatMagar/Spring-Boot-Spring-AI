@@ -1,0 +1,115 @@
+ChatClient
+-is a high-level fluent API in spring AI that allows your Spring Boot application to interact with AI chat models.
+
+It simplifies the process of:
+-> Sending user messages
+-> Setting system instructions
+-> Providing prompts
+-> Configuring model options
+-> Receiving AI responses
+-> Streaming responses
+-> Mapping responses into Java objects.
+
+Think of ChatClient as the main interface between your applicatoin and an AI model.
+
+Real-world example:
+A student asks:
+    -> Explain java inheritance with an example.
+Your spring boot application sends the question through ChatClient to the configured LLM.
+The LLM generates an explanation, and ChatClient makes the response available to your application.
+
+Example:  Create ChatClient
+First, configure your AI provider. We'll use Ollama
+
+application.yml
+
+    spring:
+        ai:
+            ollama:
+                base-url: http://localhost:11434
+                chat:
+                    options:
+                        model:llama3.2
+                        temperature: 0.7
+
+Make sure Ollama is running
+    ollama pull llama3.2
+    ollama run llama3.2
+
+Add the Spring AI Ollama starter using your project's Spring AI BOM.
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-model-ollama</artifactId>
+</dependency>
+
+Now create a service:
+AIService.java
+
+@service
+public class AIService {
+
+    private final ChatClient chatClient;
+    
+    public AIService(ChatClient.Builder builder){
+        this.chatClient = builder.build();
+    }
+
+    public String chat(String message){
+        return chatClient.prompt()
+                .user(mesage)
+                .call()
+                .content();
+    }
+}
+
+
+Understanding the code
+Code                   explanation
+
+ChatClient.Builder()   -> Creates a ChatClient
+builder.build()        -> Builds the ChatClient instance
+prompt()               -> Starts prompt request
+user(mesage)           -> Adds the user message
+call()                 -> Executes the request synchronously
+content()              -> Extracts the response text
+
+
+Example 2: Add system instructions
+
+public String explainJava(String topic){
+    return chatClient.prompt()
+        .system(""" 
+            You are an experienced Java Instructor.
+            Explain programming concepts using simple English and practical examples. """)
+        
+        .user("Explain" + topic)
+        .call()
+        .content()
+}
+
+If the user sends:
+ -> inheritance
+
+The AI recieves two messages:
+
+System: You are an experienced Java Instructor.
+
+USER: Explain inheritance
+
+The system message defines the AI's behavior, while the user message defines the task.
+
+Examle" Streaming with ChatClient
+
+public Flux<String> streamChat (String message){
+    return chatClient.prompt()
+            .user(message)
+            .stream()
+            .content()
+}
+
+Here, Flux<String> emits response content incrementally instead of waiting for the complete response.
+
+When should you use ChatClient?
+
+Almost every time you develop a normal Spring AI chatbot or an AI-powered feature in a Spring Boot application.
+

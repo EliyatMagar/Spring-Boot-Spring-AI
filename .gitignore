@@ -1,0 +1,79 @@
+
+# =====================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# =====================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Spring Boot local credentials
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+**/application-secret.properties
+**/application-secret.yml
+**/application-secret.yaml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# =====================================
+# JAVA
+# =====================================
+
+*.class
+*.log
+*.jar
+*.war
+*.nar
+*.ear
+
+# Maven build output
+**/target/
+
+# Gradle build output
+**/build/
+.gradle/
+
+# =====================================
+# IDE
+# =====================================
+
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# =====================================
+# OPERATING SYSTEM
+# =====================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# TEMPORARY FILES
+# =====================================
+
+*.tmp
+*.bak
+*.swp
+hs_err_pid*
+replay_pid*
+
+# =====================================
+# DATABASE FILES
+# =====================================
+
+*.sqlite
+*.sqlite3
+*.db

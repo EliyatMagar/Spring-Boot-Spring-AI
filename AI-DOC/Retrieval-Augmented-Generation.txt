@@ -1,0 +1,82 @@
+RAG(Retrieval Augmented Generation)
+
+It is an architecture that allows an LLM to answer questions using information retrieved form external soruces, such as:
+    - PDF documents
+    - University notes
+    - TextBooks
+    - Company documents
+    - Database records
+    - Internal Knowledge bases
+
+The key idea is:
+-> Retrieve relevant information first, then ask the LLM to generate an answer using that information.
+
+Why do wen need RAG?
+Imagine a student asks:
+    "What are the important topics in my third-semester Java syallabus?"
+
+A general LLM might generate a plausible answer, but it may not match student;s actual syallabus.
+With RAG, your applicatioin retreives relevant sections from the actual syallabus and supplies them to the LLM.
+
+Without RAG
+- Uses model's existing Knowledge
+- May not know your private documents.
+- May invent unsupported details.
+- Updating knowledge may require another approach.
+
+With RAG
+- Uses retrieved external information.
+- Can answer from your documents.
+- Can be instructed to use retrieved evidence.
+- You can update document store.
+
+RAG reduces the need to retrain or fine-tune a model whenever your documents change. It does not gurantee that every answer will be correct, so citations, validation, and evaluatioin are still important.
+
+RAG has two major processes:
+-Document injestion: Prepare your documents and store their embeddings.
+- Question answering: Retrieve relevant document sections and use them to generate an answer.
+
+A. Document injestion process
+This happens before students start asking questions.
+- Upload documents
+    upload university syallabus, lecture notes, PDFs, or TextBooks
+- Extract text
+    Read the text from PDF, DOCX, TXT or other supported formats.
+- Chunk the documents
+    Split large docments into smaller meaningful sections.
+- Generte embeddings
+    Convert each chunk into a vector using EmbeddingModel.
+- Store in Vector database
+    Store the vector, original text, and metadata in pgvector
+
+What is chunking?
+-> Chunking means splitting a large documents into smaller pieces.
+Suppose you have a 100-page java textbook.
+
+Instead of embedding the entire textbook as one document, you divide it into meaningful chunks:
+
+Java textbook
+    |
+    |-- Chunk 1: Introduction to Java
+    |
+    |-- Chunk 2: Java Variables
+    |
+    |-- Chunk 3: Java Classes and Objects
+    |
+    |-- Chunk 4: Inheritance
+    |
+    |-- Chunk 5: Polymorphism
+    |
+    |-- Chunk 6: Abstraction
+    |
+    |-- Chunk 7: Encapsulation
+
+Each chunki gets its own embedding.
+Why is chunking important?
+-Retrieves more specific information.
+-Avoids sending unnecessary large documents to the LLM.
+-Helps stay within the model's context window.
+-Improves retrieval quality when chunks preserve maningful context.
+
+You should experiment with chunk size and overlap. For example, start with 500–800 tokens per chunk and a modest overlap, then evaluate using actual student questions. These are starting values, not universal rules.
+

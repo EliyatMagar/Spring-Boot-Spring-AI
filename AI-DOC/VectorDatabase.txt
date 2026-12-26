@@ -1,0 +1,143 @@
+Vector Database
+
+A vector database is a database designed to store numerical vectors (embeddings) and search for vectors that are similar to a given query.
+
+A traditional relational database typically finds record using exact conditions.
+SELECT *
+FROM courses
+WHERE course_name = 'Java';
+
+A vector database can find related information even when the wording is different.
+
+For example, suppose your education platform these contains:
+- Document A: "Java is an object-oriented programming language."
+- Document B: "Java supports inheritance and polymorphism."
+- Document C: "Python is commonly used for machine learning."
+A student searches:
+"What are the object-oriented features of Java?"
+
+A semantic search can retrieve Documents A and B even though the question doesn't exactly match their wording.
+How does a vector database work?
+linkedin.com
+
+
+The process:
+1. Convert your documents into embeddings.
+2. Store the embeddings alongside the original text and metadata.
+3. Convert the user's question into an embedding.
+4. Compare the query vector with stored vectors.
+5. Return the most similar documents.
+Important concepts
+1. Similarity search
+
+Finds vectors that are close to the query vector.
+
+Common similarity measures include:
+- Cosine similarity: compares the angle between vectors.
+- Euclidean distance: measures straight-line distance.
+- Dot product: measures the product of vector components.
+The correct measure depends on the embedding model and vector-store configuration.
+
+2. Top-K results
+
+Top-K means how many relevant documents you want to retrieve.
+
+For example:
+SearchRequest request = SearchRequest.builder()
+        .query("Explain Java inheritance")
+        .topK(5)
+        .build();
+
+
+This requests up to five matching documents.
+
+3. Similarity threshold
+
+A threshold helps exclude results that are not sufficiently relevant.
+SearchRequest request = SearchRequest.builder()
+        .query("Explain Java inheritance")
+        .topK(5)
+        .similarityThreshold(0.70)
+        .build();
+
+
+The exact score interpretation depends on the vector store's scoring convention. Tune it using real queries rather than assuming one threshold works everywhere.
+
+4. Metadata filtering
+
+Metadata helps you restrict searches to a particular subject, semester, university, or document.
+
+Example:
+{
+  "subject": "Java",
+  "semester": "Third",
+  "university": "Tribhuvan University",
+  "source": "Java_Notes.pdf"
+}
+
+
+A student can then search only within Java notes for the third semester.
+
+Implementing a vector database with Spring AI and PostgreSQL
+Because your project already uses PostgreSQL, let's use pgvector.
+
+Step 1: Add the dependency
+
+Add the Spring AI pgvector starter to your Maven pom.xml:
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
+</dependency>
+
+
+Use the Spring AI BOM to manage compatible dependency versions.
+
+Step 2: Configure PostgreSQL
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_project_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
+
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+
+
+The initialize-schema setting allows Spring AI to create the vector-store schema when the application starts. It is opt-in, so enable it deliberately. The embedding dimensions must match the embedding model you configure. 
+
+Inject vectorstore
+
+@Service
+@RequiredArgsConstructor
+public class DocumentService {
+
+    private final VectorStore vectorStore;
+
+    public void saveDocument(String content) {
+
+        Document document = new Document(
+            content,
+            Map.of(
+                "subject", "Java",
+                "semester", "Third"
+            )
+        );
+
+        vectorStore.add(List.of(document));
+    }
+
+    public List<Document> search(String query) {
+
+        return vectorStore.similaritySearch(
+            SearchRequest.builder()
+                .query(query)
+                .topK(5)
+                .build()
+        );
+    }
+}
+Notice something important: vectorStore.add() handles embedding generation through the configured EmbeddingModel and stores the document and its vector. You don't need to manually calculate the embedding for this normal workflow.

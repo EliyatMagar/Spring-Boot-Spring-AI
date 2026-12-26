@@ -1,0 +1,66 @@
+1. Phase 1 — AI and LLM fundamentals
+   Week 1–2
+   - Understanding Generative AI and LLMs
+   - Tokens, context windows and temperature
+   - Prompt engineering
+   - OpenAI, Gemini and Ollama
+   - Embeddings and semantic search
+2. Phase 2 — Spring AI fundamentals
+   Week 3–4
+   - Spring AI architecture
+   - Spring AI dependencies and configuration
+   - ChatClient API
+   - ChatModel and Streaming
+   - PromptTemplate
+   - Structured output
+   - Chat memory and conversation history
+3. Phase 3 — Advanced AI integrations
+   Week 5–6
+   - Multimodal AI
+   - Image and audio processing
+   - Function calling
+   - Tool calling
+   - Output converters
+   - AI service integration
+4. Phase 4 — RAG and Vector Databases
+   Week 7–9
+   - Understanding RAG architecture
+   - Document ingestion
+   - PDF and document processing
+   - Text chunking
+   - Embeddings
+   - Vector databases
+   - Similarity search
+   - RetrievalAugmentationAdvisor
+5. Phase 5 — AI Agents and MCP
+   Week 10–11
+   - AI agent architecture
+   - Agentic workflows
+   - Tool orchestration
+   - Model Context Protocol (MCP)
+   - Multi-step AI workflows
+   - Human-in-the-loop approval
+6. Phase 6 — Production-ready AI applications
+   Week 12–13
+   - Spring Security and JWT
+   - AI API security
+   - Rate limiting
+   - Error handling and retries
+   - Caching
+   - Logging and observability
+   - AI evaluation and testing
+7. Phase 7 — Deployment and optimization
+   Week 14
+   - Docker
+   - PostgreSQL and pgvector
+   - Redis
+   - AWS deployment
+   - CI/CD
+   - Token and API cost optimization
+8. Phase 8 — Major real-world project
+   Week 15–16
+   - Build an advanced AI-powered application
+   - Integrate RAG and AI agents
+   - Implement authentication and authorization
+   - Deploy the application
+   - Prepare documentation and portfolio
