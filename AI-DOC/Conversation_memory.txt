@@ -1,0 +1,54 @@
+Example: Spring AI ChatClient with conversation memory
+Spring AI provides and MessageChatMemoryAdvisor for managing conversation history.
+
+A simplified example:
+    @Service
+    public class ChatClient{
+        private final ChatClient chatClient;
+
+        public ChatClient(ChatClient.Builder builder){
+            this.chatClient = builder.defaultAdvisor(MessageChatMemoryAdvisor.builder()
+                            .maxMessage(20)
+                            .build())
+                            .build().build()
+        }
+
+        public String chat(String conversationId, String message){
+            return chatClient.prompt()
+                    .user(message)
+                    .advisor(advisor -> advisor.param(
+                        ChatMemory.CONVERSATION_ID,
+                        conversationId
+                    ))
+                    .call()
+                    .content();
+        }
+    }
+
+
+This is simplified example; production applications should configure a persistent ChatMemoryRepository if conversation history must survive application restarts.
+
+What happens here?
+    1. ChatClient communicates with the LLM.
+    2. ChatMemory manages previous conversation messages.
+    3. MessageChatMemoryAdvisor adds relevant history to the prompt.
+    4. conversationId identifies a conversation.
+    5. maxMessages(20) limits the number of messages retained in this memory window.
+
+Rememeber: this is conversation memory, not unlimited permanent memory.
+
+
+How would you reduce hallucinations in this chatbot?
+Add RAG:
+
+return chatClient.prompt()
+        .system(""" 
+            You are an educational AI assistant.
+
+            Answer using the provided context.
+            If the answer is not supported by the context, clearly say you do not have enough information.
+          """)
+          .user(message)
+          .advisor(/* memory and retrieval advisor "/)
+          .call()
+          .content();

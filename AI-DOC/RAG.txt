@@ -1,0 +1,52 @@
+RAG(Retrieval-Augmented Generation)
+
+    RAG is one of the most important techiques for building reliable AI applications.
+
+    Instead of depending only on the LLM's internal knowledge, we provide relevant information form external documents.
+
+Example:
+Suppose you build a Spring Boot documentation chatbot.
+You upload:
+    - Spring boot documentation
+    - Spring AI documentation
+    - Java documentation
+    - Your own project documention.
+
+When a user asks:
+    What is ChatClient in Spring AI?
+
+The RAG system:
+    1. Converts the question into a embedding.
+    2. Searches a vector database for relevant information.
+    3. Retrieves matching documentation.
+    4. Adds retrieved content to the prompt.
+    5. Generates an answer using that context.
+
+
+Example:
+System:
+    Answer the question using ONLY the provided context.
+Context:
+    ChatClient is Spring AI's fluent API for interacting with chat models.
+Question:
+    What is ChatClient?
+Instruction:
+    If the answer is not available in the context, say that you do not have enough information.
+
+This grounds the answer in retrieved information.
+However, RAG does not eliminate hallucinations. The retrieved documents may be incomplete, irrelevant or incorrect, and the model may still misinterpret them.
+
+
+TOOL CALLING
+Allow an LLM to use external tools to retrieve or verify information.
+for example:
+    What is the current USD to NPR exchange rate?
+
+    LLM:
+        Calls an exchange-rate API.
+    API:
+        Returns current exchange-rate data.
+    LLM:
+        Uses the returned data to formulate an answer.
+
+The LLM does not need to guess the current exchange rate.

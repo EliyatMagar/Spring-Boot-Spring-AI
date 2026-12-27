@@ -1,0 +1,97 @@
+Hallucinations in LLMs
+    A hallucination occurs when an LLM generates information that sounds convincing but is incorrect, fabricated, unsupported, or inconsistent with reliable evidence.
+
+In simple words:
+    The AI confidently gives you an answer that is not true.
+
+Example 1: Programming hallucination
+
+Suppose you ask:
+    User:
+        Which annotation is used in Spring Boot to automatically generate a REST API?
+    LLM:
+        use @AutoGenerateRestAPI.
+
+This is incorrect @AutoGenerateRestAPI is not a standard Spring Boot annotaion.
+
+A correct answer would explain that developers commonly use:
+
+@RestController
+@RequestMapping("/api")
+public class UserController {
+    @GetMapping("/users")
+    public String getUsers(){
+        return "Users";
+    }
+}
+The model might invent an annotation because it generates likely text patterns rather than independently verifying every fact.
+
+Example 2: Fake references
+Suppose you ask:
+    Who wrote the book "Advanced Spring AI Architecture"?
+
+
+The LLM might invent:
+The book was written by John Smith in 2023.
+
+
+If the book or author does not exist, this is a hallucination.
+
+Why do hallucinations happen?
+There are several reasons.
+
+1. Predictive nature of LLMs
+
+LLMs generate responses by predicting likely next tokens based on learned patterns.
+
+They are not traditional databases that simply retrieve verified facts.
+
+2. Insufficient training knowledge
+
+    The model may not have sufficient knowledge about a particular subject.
+
+3. Ambiguous prompts
+
+    For example:
+    User: Tell me about Java.
+
+
+Does the user mean Java programming or Java island?
+
+    An unclear question can produce an incorrect interpretation.
+
+4. Missing context
+
+    If the model does not receive enough information, it may generate unsupported details.
+
+5. Outdated information
+
+    A model may provide information that was correct in its training data but is no longer accurate.
+
+6. Overconfident generation
+
+    An LLM can produce a confident answer even when it has insufficient evidence.
+
+How can we reduce hallucinations?
+We cannot guarantee that an LLM will never hallucinate, but we can significantly reduce the risk.
+
+Here are some important techniques.
+A. Prompt engineering
+    Give clear instructions.
+
+    Weak prompt:
+    Explain Spring AI.
+
+
+    Better prompt:
+    Explain Spring AI using official documentation.
+
+I   f you are uncertain about a technical detail,
+    clearly state that you are uncertain.
+
+    Do not invent APIs, annotations, or dependencies.
+
+
+    Clear instructions can reduce unsupported answers.
+
+    

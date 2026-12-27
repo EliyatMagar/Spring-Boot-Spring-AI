@@ -1,0 +1,85 @@
+Context Window 
+-> A context window is the maxium amount of information an LLM can process at one time when generation a resonse.
+-> This information is measured in tokens, not words.
+
+The context window can contain:
+- System instructions.
+- User messages.
+- Previous conversation history.
+- Documents or other retrieved information.
+- Tool outputs.
+- The model's generated response (depending on the model and its token budget rules).
+
+Example:
+Suppose an LLM has a context window of 8,000 tokens.
+You send the following conversation:
+
+    System: You are a helpful programming assistant.
+
+    User: What is Java?
+
+    Assistant: Java is a programming language...
+
+    User: What is Spring Boot?
+
+    Assistant: Spring Boot is a Java framework...
+
+    User: Explain dependency injection.
+
+All the relevant conversation messages and instructions consume tokens.
+Imagine this allocation:
+Content	Tokens
+System instructions	500
+Previous conversation	2,000
+Current user question	500
+Available response budget	2,000
+Other prompt information	1,000
+Total	6,000
+The model has 2,000 tokens remaining for other content or additional context.
+The exact allocation depends on the model and API configuration.
+
+What happens when the context window becomes full?
+-> Suppose you continue chanting with the model.
+Eventually, the converstaiton may exceed its context limit. 
+Possible solutions include:
+    1. Remove older conversation messages.
+    2. Summarize previous conversations.
+    3. Retrieve only relevant information.
+    4. Use a model with a large context window.
+
+
+For example:
+Original conversation:
+User: I am learning Java.
+User: Explain OOP.
+User: Explain inheritance.
+User: Explain polymorphism.
+User: Explain abstraction.
+User: Explain encapsulation.
+
+Summarized context:
+The user is learning Java OOP and has studied
+inheritance, polymorphism, abstraction, and encapsulation.
+
+
+Instead of sending the entire conversation, an application can send its summary.
+
+This saves tokens
+
+Why is the context window important?
+-> Consider building an educational AI chatbot using Spring AI.
+A student asks:
+User: Explain Java inheritance.
+
+Assistant: ...
+
+User: Give me an example.
+
+Assistant: ...
+
+User: Now explain its advantages.
+
+The LLM needs privious messages to understand what 'its' refers to .
+If the relevant conversation is no longer available the questions.
+Important: A larger context window does not automatically mean better reasoning. It simply allows the model to process more information at once.
+

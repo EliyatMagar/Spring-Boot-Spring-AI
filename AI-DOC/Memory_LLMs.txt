@@ -1,0 +1,136 @@
+Memory in LLMs
+
+Memory is the ability of an AI application to retain useful information form privious interactions and use it in future convestations.
+
+For example:
+Day 1
+
+User: My name is Eliyat.
+User: I am learning Spring Boot.
+User: My goal is to become an AI engineer.
+
+Day 2
+
+User: What should I learn next?
+
+A memory-enabled AI application might respond:
+    - Since you are learning Spring Boot and want to
+      become an AI engineer, I recommend learning
+      Spring AI and LLM integration next.
+
+The application uses information from previous conversation.
+
+Types of memory
+There are several ways to categorize memory in AI applications.
+A. Short-term memory (conversation memory)
+Short-term memory maintains information from the current conversation.
+
+Example:
+User: My favorite programming language is Java.
+
+Assistant: Great!
+
+User: What is my favorite programming language?
+
+Assistant: Your favorite programming language is Java.
+
+
+The application stores previous messages and sends relevant history with the next request.
+
+Example conversation history:
+List<Message> history = new ArrayList<>();
+
+history.add(new UserMessage(
+    "My favorite programming language is Java."
+));
+
+history.add(new AssistantMessage(
+    "Great! I will keep that in mind during this conversation."
+));
+
+
+The history is included when constructing subsequent prompts.
+B. Long-term memory
+Long-term memory allows an AI application to retain information across different sessions.
+
+For example:
+Monday:
+User: I am preparing for Java interviews.
+
+Tuesday:
+User: Explain dependency injection.
+
+Wednesday:
+User: Give me interview questions.
+
+
+The application can remember that the user is preparing for Java interviews even when a new session starts.
+
+Long-term memory might be stored in:
+- PostgreSQL
+- MySQL
+- MongoDB
+- Redis
+- Vector databases
+C. Semantic memory
+Semantic memory stores facts and knowledge that can be retrieved based on meaning.
+
+Example stored information:
+Eliyat is learning Spring Boot.
+Eliyat wants to become an AI engineer.
+Eliyat prefers practical programming examples.
+
+
+Later, the user asks:
+What career path should I follow?
+
+
+A memory retrieval system can identify relevant information and provide it to the LLM.
+
+Semantic memory is often implemented using embeddings and vector databases.
+D. Episodic memory
+Episodic memory stores specific events or experiences.
+
+Example:
+Event 1:
+The user completed a Spring Boot authentication project.
+
+Event 2:
+The user encountered a JWT authentication issue.
+
+Event 3:
+The user started learning Spring AI.
+
+
+This is useful when an AI assistant needs to remember what happened in previous interactions rather than only general facts.
+
+
+
+How does memory work internally?
+The process
+    user sends a message
+    application identifies relevant memory.
+    application retrieves information from its database.
+    Retrieved information is added to the prompt 
+    LLM generates a response
+    Application optionally extracts and saves new information.
+
+For example:
+
+User Question:
+What should I learn next?
+
+Retrieved Memory:
+- User knows Java.
+- User knows Spring Boot.
+- User is learning Spring AI.
+- User wants to become an AI engineer.
+
+Prompt:
+Based on the following user information:
+[Retrieved Memory]
+
+Answer the user's question.
+
+Important Distinction: LLMs do not automatically have persistant memeory of every conversation. Memory is generally an application-level capability that stores and retreives information.
+

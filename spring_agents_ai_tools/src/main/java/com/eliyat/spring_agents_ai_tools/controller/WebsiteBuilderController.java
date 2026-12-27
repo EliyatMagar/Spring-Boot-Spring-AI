@@ -1,0 +1,23 @@
+package com.eliyat.spring_agents_ai_tools.controller;
+
+import com.eliyat.spring_agents_ai_tools.service.WebsiteBuilderService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/website")
+public class WebsiteBuilderController {
+    private final WebsiteBuilderService websiteBuilderService;
+
+
+    public WebsiteBuilderController(WebsiteBuilderService websiteBuilderService) {
+        this.websiteBuilderService = websiteBuilderService;
+    }
+
+    @PostMapping
+    public String generateWebsite(@RequestBody String message){
+        return websiteBuilderService.generate(message);
+    }
+}
