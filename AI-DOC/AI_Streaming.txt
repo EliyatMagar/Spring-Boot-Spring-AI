@@ -1,0 +1,208 @@
+How AI Stteaming Works (LLMs and Spring AI)
+
+AI Streaming is an important concept when building real-time AI applications using Spring AI.
+When you interact with ChatGPT, you may notice that the response appears word by word or in small pieces instead of waiting for the entire answer to finish.
+
+This is called AI streaming.
+
+1. What is AI Streaming?
+    AI streaming is a technique where an LLM sends its generated response incrementally instead of returning the entire response at once.
+
+    There are two approaches to generating an AI response.
+
+A. Normal Response (Non-streaming)
+Suppose you ask:
+User:
+    Explain Srping Boot.
+The process:
+    Non-streaming response
+    User-Request
+        Explain Spring Boot.
+
+    LLM processing ---------waiting
+        The model generates the complete response internally.
+    
+    Complete Response
+        Spring Boot is a java framework that simplfies the development of production-ready applications......
+
+The user waits until the model finishes generating its response.
+For example:
+- Request starts: 0 seconds.
+- Model finishes generating: 5 seconds.
+- Complete response arrives: 5 seconds.
+The user sees nothing until the response is ready.
+
+
+B. Streaming response
+With streaming, the model sends pieces of its response as they become available.
+
+    Streaming response
+        User: Explain Spring Boot.
+
+    LLM response arrives incrementally
+        Spring Boot                   0.5s
+        is a java                     1.0s
+        framework                     1.5s
+        that simplfies                2.0s
+        application development       2.5s
+
+    User sees the response while it is being generated.
+
+The user does not have to wait for the entire response.
+Important: These timings are illustrative. Streaming chunks are not necessarily individual woreds or sentences.
+
+
+What is Flux?
+    Flux is a reactive type that represents a sequence of zero or more values emitted over time.
+
+    For example:
+    Flux<String> messages = Flux.just(
+        "Hello",
+        "How are you?",
+        "Welcome to Spring AI"
+    );
+
+This represents three values emitted through a reactive stream.
+Compare these Java Types:
+Type                    Meaning
+String                  One text value
+List<String>            Multiple values available as a collection
+Mono<String>            Zero or one asynchronous value
+Flux<String>            Zero or more values emitted over time
+
+How Flux Works
+Flux data flow 
+                   Flux
+        value1    value2      value 3
+        Hello     how are      you?
+
+                Subscribe/fronted
+            Receives each emitted value
+
+Flux<String> response = Flux.just(
+    "Spring",
+    "Boot",
+    "is",
+    "powerful."
+);
+
+respone.subsribe(System.out::print);
+
+Create ChatService.java
+
+@Service
+public class ChatService{
+    private final ChatClient chatClient;
+
+    public ChatService(ChatClient.Builder builder){
+        this.chatClient = chatClient;
+    }
+
+    public Flux<String> streamChat(String message){
+        return chatClient.prompt()
+                    .user(message)
+                    .stream()
+                    .content();
+    }
+}
+
+ChatController.java
+
+@RestController
+@RequestMapping("/api/chat")
+public class ChatController{
+    private final ChatService chatService;
+
+    public ChatController(ChatService chatService){
+        this.chatClient = chatClient;
+    }
+
+    @PostMapping(
+        value="/stream",
+        produces = MediaType.TEXT_EVENT_STREAM_VALUE
+    )
+    public Flux<ServerSentEvent<String>> streamChat(@RequestBody String message){
+        return chatService.streamChat(message)
+                .map(chunk -> 
+                    ServerSentEvent.builder(chunk).build()
+                );
+
+    }
+}
+
+Why Server-Sent Events?
+-> SSE is an HTTP-based mechanism that allows a server to send multiple events to a client over one ongoing connection.
+
+For example:
+
+data: Spring 
+data: Boot 
+data: is
+data: powerful.
+
+The frontend receives each event as it arrives.
+SSE is useful for one-way communication:
+    Server -> client
+The client sends a request first, and the server streams the response.
+
+
+
+
+CONNECTED STREAMING TO A frontend
+-> Your backend now produces streaming responses/. The frontend must read the HTTP response progressively instead of waiting for the complete response.
+
+For example, using JavaScript:
+
+async function sendMessage(message) {
+
+    const response = await fetch(
+        "http://localhost:8080/api/chat/stream",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "text/plain",
+                "Accept": "text/event-stream"
+            },
+            body: message
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Streaming request failed");
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    let buffer = "";
+
+    while (true) {
+
+        const { value, done } = await reader.read();
+
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+
+        const events = buffer.split(/\r?\n\r?\n/);
+
+        buffer = events.pop() ?? "";
+
+        for (const event of events) {
+
+            const data = event
+                .split(/\r?\n/)
+                .filter(line => line.startsWith("data:"))
+                .map(line => line.slice(5).trimStart())
+                .join("\n");
+
+            if (data) {
+                document.querySelector("#response").textContent += data;
+            }
+        }
+    }
+
+    buffer += decoder.decode();
+
+    console.log("Streaming completed");
+}

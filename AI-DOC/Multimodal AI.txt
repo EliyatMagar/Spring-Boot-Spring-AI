@@ -1,0 +1,69 @@
+Multimodal AI
+- Multimodal AI refers to AI models that can understand or generate information using multiple types of data (modalities).
+
+Traditional text-based LLM:
+User Question -> Text LLM -> Text Response
+
+Multimodal LLM:
+Text + Image + Audio + Video
+    Multimodal LLM  
+        Text/image/audion response
+
+Types of modalities
+Modality	Example
+Text	Questions, documents, messages
+Image	Photos, diagrams, screenshots
+Audio	Voice recordings, speech
+Video	Recorded lectures, video clips
+Structured data	JSON, tables, sensor data
+Practical example
+Imagine a student uploads a photograph of a mathematics question.
+
+
+The student asks:
+Explain this mathematical problem step by step.
+
+
+A multimodal LLM can:
+1. Receive the image.
+2. Analyze the mathematical question.
+3. Understand the equations.
+4. Generate a step-by-step explanation.
+5. Return a text response.
+This is different from a traditional text-only LLM because the model can process the image directly.
+
+How does the work in Spring AI?
+-> Spring AI supportes multimodal interactions through message content and media.
+For example, a ChatClient request can include an image alongside text.
+
+@service
+public class ImageService {
+    private final ChatClient chatClient;
+    
+    public ImageService(ChatClient.Builder builder){
+        this.chatClient = Builder.build();
+    }
+
+    public String analyzeImage(Resource image){
+        UserMessage message = UserMessage.builder()
+                .txt("Explain what you see in this image.")
+                .media(
+                    new Media(
+                        MimeTypeUtils.IMAGE_JPEG, image
+                    )
+                )
+                .build();
+
+            return chatClient.prompt()
+                    .messages(message)
+                    .call()
+                    .content();
+    }
+}
+
+Imports:
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.messages.Media;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.core.io.Resource;
+import org.springframework.util.MimeTypeUtils;

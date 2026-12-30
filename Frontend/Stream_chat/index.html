@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streaming AI Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="avatar">AI</div>
+        <div>
+          <h1>Streaming Chat</h1>
+          <span class="subtitle">sarcastic · powered by Spring AI</span>
+        </div>
+      </div>
+      <span class="status-badge" id="status-badge">● online</span>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <!-- messages injected here -->
+    </div>
+
+    <form class="chat-input-area" id="chat-form">
+      <input
+        type="text"
+        id="message-input"
+        placeholder="Say something... I dare you."
+        autocomplete="off"
+        maxlength="2000"
+      />
+      <button type="submit" id="send-button" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Send</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

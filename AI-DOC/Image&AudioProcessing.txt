@@ -1,0 +1,51 @@
+Image and Audio processing
+
+Image Processing 
+-> Image processing with AI means providing images to an AI model so it can analyze, classify, describe, or extract information from them.
+
+Common applications:
+    - Image classification.
+    - Object detection and recognition
+    - OCR(Optical Character Recognition).
+    - Document Understanding
+    - Handwritten text recognition.
+    - Mediacal image analysis (with appropriate specialist validation)
+    - Image generateion and editing
+
+Document Understanding
+Suppose a Student uploads a scanned question paper.
+The AI can be instructed to:
+1. Identify all questions.
+2. Extract the question text.
+3. Identify the subject.
+4. Categorize questions by topic.
+5. Generate explanations.
+
+
+A spring AI service could look like this:
+@Service
+public class DocumentImageService{
+    private final ChatClient chatClient;
+    public DocumentImageService(ChatClient.Builder builder){
+        this.chatClient = builder.build();
+    }
+
+    public String extractQuestions(Resource file){
+        UsserMessage message = UserMessage.builder()
+            .text("""
+                Analyze this question paper.
+                   Extract all questions.
+                    Organize them by question number.
+                    Preserve mathematical expressions.
+              """)
+              .media(new Media(
+                    MimeTypeUtils.IMAGE_PNG, file
+              ))
+              .build();
+
+        return chatClient.prompt()
+                .messages(message)
+                .call()
+                .content();
+    }
+}
